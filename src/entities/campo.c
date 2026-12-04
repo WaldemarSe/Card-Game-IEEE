@@ -74,7 +74,7 @@ bool adicionarCarta(Campo campo, Carta carta, int pos){
     }
     if(pos < 0 || pos > COLS-1){
         printf("[ERROR]: adicionarCarta() [campo.c]\n");
-        printf("Position %d is out of bounds for the field of columns: [0 - %d]\n", pos, COLS);
+        printf("Position %d is out of bounds for the field of columns: [0 - %d]\n", pos, COLS-1);
         return false;
     }
 
@@ -102,6 +102,12 @@ bool adicionarCarta(Campo campo, Carta carta, int pos){
         // printf("Card [%d] added to field at position [%d][%d]\n\n", getID(carta), coords[0], coords[1]);
         return true;
     }
+}
+
+Carta getCartaFromPos(Campo campo, int x, int y){
+    CampoStr* c = (CampoStr*)campo;
+
+    return c->cartas[x][y];
 }
 
 bool removerCarta(Campo campo, Carta carta){
@@ -222,6 +228,7 @@ Lista liberarCampo(Campo campo){
 
     free(c);
 
+    return cartasLista;
 }
 /* =================================================================================================================== */
 
