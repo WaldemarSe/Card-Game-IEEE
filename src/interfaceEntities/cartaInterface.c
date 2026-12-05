@@ -300,10 +300,7 @@ void Card_Draw(Card card){
     };
     Vector2 origin = (Vector2){c->rect.width / 2.0f, c->rect.height / 2.0f};
 
-    DrawRectangleRec(c->rect, WHITE);
-
     DrawTexturePro(c->img, source, dest, origin, c->rotation, WHITE);
-
 }
 
 Texture2D Card_free(Card card){

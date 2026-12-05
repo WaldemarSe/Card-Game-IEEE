@@ -342,7 +342,7 @@ bool oponenteAtaque(Campo campo, Jogador jogador){
                 // CARTA MORRE
                 if(getAtk(atacante) >= getVida(alvo)){
                     printf("Card [%d] killed!\n\n", getID(alvo));
-                    removerCarta(c->cartas, alvo);
+                    removerCarta(campo, alvo);
                     alvo = NULL;
                 }
                 // CARTA SOBREVIVE
