@@ -26,18 +26,20 @@ static void Init(Game game){
     Image_FitToScreenSize(background);
     Image_SetColor(background, (Color){255, 255, 255, 100});
 
-    title = Text_Init("CompCardGame");
+    title = Text_Init("COMPCARDGAME");
     Text_AddAnimation(title, cosf, 0.0f, mySinf, 0.1f);
     Text_SetFontSize(title, 60);
-    Text_SetSpacing(title, 1.8f);
+    Text_SetSpacing(title, 10.0f);
     Text_AssignTrueTypeFont(title, gameFont);
     Text_CentralizeOnPoint(title, (Vector2){CENTER.x, CENTER.y - (0.125f*SCREEN_HEIGHT)});
 
-    startButton = Button_Init("Start", 40, Vector2Zero(), WHITE, CLEARCOLOR, RED, CLEARCOLOR);
+    startButton = Button_Init("START", 40, Vector2Zero(), WHITE, CLEARCOLOR, RED, CLEARCOLOR);
+    Text_SetSpacing(startButton, 20.0f);
     Button_AssignTrueTypeFont(startButton, gameFont);
     Button_CentralizeOnPoint(startButton, CENTER);
 
-    testButton = Button_Init("Testes", 40, Vector2AddValue(CENTER, 40), WHITE, CLEARCOLOR, RED, CLEARCOLOR);
+    testButton = Button_Init("TESTES", 40, Vector2AddValue(CENTER, 40), WHITE, CLEARCOLOR, RED, CLEARCOLOR);
+    Text_SetSpacing(testButton, 20.0f);
     Button_AssignTrueTypeFont(testButton, gameFont);
 
     Rectangle startBRec = Button_GetRec(startButton);

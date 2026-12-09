@@ -16,8 +16,17 @@ Game Game_Load(){
     GameStr* g = (GameStr*)malloc(sizeof(GameStr));
     if(checkAllocation(g, "Game Window Resource Manager")) return NULL;
 
-    g->res.font = LoadFontEx("./assets/sprites/KiwiSoda.ttf", 40, NULL, 0);
+    // g->res.font = LoadFontEx("./assets/sprites/KiwiSoda.ttf", 40, NULL, 0);
     
+    Image img = LoadImage("./assets/sprites/fonte-carta-1.png");
+    ImageFormat(&img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+    ImageColorReplace(&img, BLACK, BLANK);
+
+    g->res.font = LoadFontFromImage(img, WHITE, 32);
+    UnloadImage(img);
+
+    SetTextureFilter(g->res.font.texture, TEXTURE_FILTER_POINT);
+
     return g;
 }
 
