@@ -28,11 +28,10 @@ static void Init(Game game){
 
     title = Text_Init("CompCardGame");
     Text_AddAnimation(title, cosf, 0.0f, mySinf, 0.1f);
-    Text_SetFontSize(title, 40);
+    Text_SetFontSize(title, 60);
     Text_SetSpacing(title, 1.8f);
-    Text_SetPosition(title, Vector2Zero());
-
     Text_AssignTrueTypeFont(title, gameFont);
+    Text_CentralizeOnPoint(title, (Vector2){CENTER.x, CENTER.y - (0.125f*SCREEN_HEIGHT)});
 
     startButton = Button_Init("Start", 40, Vector2Zero(), WHITE, CLEARCOLOR, RED, CLEARCOLOR);
     Button_AssignTrueTypeFont(startButton, gameFont);

@@ -19,14 +19,67 @@
 #include "campo.h"
 
 extern Screen TestScreen, MenuScreen, GameScreen;
-Screen gScreens[] = {};
+Screen gScreens[3];
 
 static ScreenId current, next;
 static bool changeScreen = false;
 
+typedef enum TransitionState{
+    TRANSITION_OFF,
+    TRANSITION_BEGINING,
+    TRANSITION_LOADING,
+    TRANSITION_ENDING,
+} TransitionState;
+
+static TransitionState transitionState = TRANSITION_OFF;
+
+static Animation transtionAnimFunc = NULL;
+static Rectangle transitionRec = {0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+static bool triggerIn = true;
+static bool triggerOut = true;
+
+void drawTransition(){
+    DrawRectangleRec(transitionRec, BLACK);
+}
+
+bool screenExecTransition(float deltaTime){
+    if(triggerIn){
+        Animation_MoveTo(transtionAnimFunc, Vector2Zero(), 0.5f);
+        triggerIn = false;
+    }
+
+    Animation_UpdatePosition(transtionAnimFunc, deltaTime);
+    transitionRec.x = Animation_GetPosition(transtionAnimFunc).x;
+
+    bool ended = !Animation_PositionIsAnimating(transtionAnimFunc);
+
+    if(ended) Animation_SetPosition(transtionAnimFunc, Vector2Zero());
+    return ended;
+}
+
+bool screenEndTransition(float deltaTime){
+    if(triggerOut){
+        Animation_MoveTo(transtionAnimFunc, (Vector2){SCREEN_WIDTH, 0}, 0.5f);
+        triggerOut = false;
+    }
+
+    Animation_UpdatePosition(transtionAnimFunc, deltaTime);
+    transitionRec.x = Animation_GetPosition(transtionAnimFunc).x;
+
+    return !Animation_PositionIsAnimating(transtionAnimFunc);
+}
+
+static void resetTransition(){
+    triggerIn = true;
+    triggerOut = true;
+    transitionRec.x = -SCREEN_WIDTH;
+    Animation_SetPosition(transtionAnimFunc, (Vector2){-SCREEN_WIDTH, 0});
+}
+
 void ChangeScreen(ScreenId id){
+    if(transitionState != TRANSITION_OFF) return;
     next = id;
-    changeScreen = true;
+    transitionState = TRANSITION_BEGINING;
 }
 
 int main(){
@@ -50,22 +103,55 @@ int main(){
     current = MENUSCREEN;
     gScreens[current].Init(game);
 
+    transtionAnimFunc = Animation_Init();
+    Animation_AddPositionAnimation(transtionAnimFunc, easeInOutCubic);
+    Animation_SetPosition(transtionAnimFunc, (Vector2){-SCREEN_WIDTH, 0});
+
+    bool screenLoaded = true;
+
     // Tela
     while(!WindowShouldClose()){
         float deltaTime = GetFrameTime();
-        gScreens[current].Update(game, deltaTime);
+        if(deltaTime > 1.0f/30.0f) deltaTime = 1.0f/30.0f;
 
         // Transição de tela
-        if(changeScreen){
-            gScreens[current].Unload(game);
-            current = next;
-            gScreens[current].Init(game);
-            changeScreen = false;
+        switch(transitionState){
+            case TRANSITION_OFF:
+                gScreens[current].Update(game, deltaTime);
+                break;
+
+            case TRANSITION_BEGINING:
+                gScreens[current].Update(game, deltaTime);
+                if(screenExecTransition(deltaTime)){
+                    transitionState = TRANSITION_LOADING;
+                }
+                break;
+
+            case TRANSITION_LOADING:
+                screenLoaded = false;
+
+                gScreens[current].Unload(game);
+                current = next;
+                gScreens[current].Init(game);
+
+                screenLoaded = true;
+
+                transitionState = TRANSITION_ENDING;
+                break;
+
+            case TRANSITION_ENDING:
+                gScreens[current].Update(game, deltaTime);
+                if(screenEndTransition(deltaTime)){
+                    transitionState = TRANSITION_OFF;
+                    resetTransition();
+                }
+                break;
         }
 
         BeginDrawing();
             ClearBackground(BLACK);
-            gScreens[current].Draw(game, deltaTime);
+            if(screenLoaded) gScreens[current].Draw(game, deltaTime);
+            if(transitionState != TRANSITION_OFF) drawTransition();
         EndDrawing();
     }
 
