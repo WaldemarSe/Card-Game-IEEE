@@ -9,7 +9,7 @@
 
 #include "cartainterface.h"
 
-#define MAX_CARTAS 3
+#define MAX_CARTAS 12
 
 typedef struct JogadorStr{
     int vida;

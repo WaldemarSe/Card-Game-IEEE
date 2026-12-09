@@ -265,6 +265,7 @@ static void Draw(Game game, float deltaTime){
     UNUSED(deltaTime);
 
     Gif_Draw(backgroundGif);
+    DrawRectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, (Color){0, 0, 0, 120});
 
     // Fundo: degrade escuro + brilho na cor do turno atras do campo
     Color glow = (turn >= TURN_ENEMY_BANNER && turn <= TURN_ENEMY_PLAY) ? COLOR_ENEMY_TURN : COLOR_PLAYER_TURN;

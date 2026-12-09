@@ -19,5 +19,33 @@
     "attack": 2,
     "health": 4,
     "sprite": "assets/sprites/cards/c3.png"
+  },
+  {
+    "id": 3,
+    "name": "Corujibra",
+    "attack": 2,
+    "health": 4,
+    "sprite": "assets/sprites/cards/c13.png"
+  },
+  {
+    "id": 4,
+    "name": "Virpente",
+    "attack": 2,
+    "health": 4,
+    "sprite": "assets/sprites/cards/c17.png"
+  },
+  {
+    "id": 5,
+    "name": "Escorpio",
+    "attack": 2,
+    "health": 4,
+    "sprite": "assets/sprites/cards/c16.png"
+  },
+  {
+    "id": 6,
+    "name": "Kalsmic",
+    "attack": 2,
+    "health": 4,
+    "sprite": "assets/sprites/cards/c15.png"
   }
 ]
